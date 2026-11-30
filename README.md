@@ -52,7 +52,7 @@ Berikut adalah daftar file utama dalam proyek ini beserta fungsinya saat dijalan
 Buka terminal (Ubuntu/WSL/macOS), lalu jalankan perintah berikut:
 
 ```bash
-git clone [https://github.com/Sachicaa/UAS-Pemrograman-Airflow.git](https://github.com/Sachicaa/UAS-Pemrograman-Airflow.git)
+git clone [https://github.com/<username-github-anda>/UAS-Pemrograman-Airflow.git](https://github.com/<username-github-anda>/UAS-Pemrograman-Airflow.git)
 cd UAS-Pemrograman-Airflow
 
 # Buat dan aktifkan virtual environment
