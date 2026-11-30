@@ -13,5 +13,5 @@ REPORT_FILE = MONITORING_DIR / 'report_latest.csv'
 
 LATITUDE = -7.25
 LONGITUDE = 112.75
-API_URL = f"https://api.open-meteo.com/v1/forecast?latitude={LATITUDE}&longitude={LONGITUDE}&hourly=temperature_2m,relative_humidity_2m,rain&timezone=Asia%2FJakarta"
+API_URL = f"https://api.open-meteo.com/v1/forecast?latitude={LATITUDE}&longitude={LONGITUDE}&hourly=temperature_2m,relative_humidity_2m,precipitation&timezone=Asia%2FJakarta"
 SCENARIOS = ["normal", "bad_data"]

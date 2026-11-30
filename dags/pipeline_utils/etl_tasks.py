@@ -73,8 +73,8 @@ def transform_weather(params, ti, **context):
     with open(out, 'w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f)
         writer.writerow(['time', 'temp_c', 'humidity_pct', 'rain_mm', 'heat_category'])
-        for t, temp, hum, rain in rows:
-            writer.writerow([t, temp, hum, rain, categorize(temp)])
+        for t, temp, hum, precipitation in rows:
+            writer.writerow([t, temp, hum, precipitation, categorize(temp)])
             count += 1
     log.info('TRANSFORM selesai | baris=%d | file=%s', count, out)
     return str(out)

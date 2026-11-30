@@ -80,3 +80,17 @@
 2026-11-30T17:09:17 | Task GAGAL: weather_etl_pipeline.notify_failure (percobaan ke-3) | None
 2026-11-30T17:10:48 | Task GAGAL: weather_etl_pipeline.trigger_monitor (percobaan ke-3) | None
 2026-12-01T03:50:05 | Task GAGAL: weather_etl_pipeline.start (percobaan ke-3) | None
+2026-12-01T03:51:46 | Task GAGAL: weather_etl_pipeline.notify_failure (percobaan ke-3) | None
+2026-12-01T03:51:52 | Task GAGAL: weather_etl_pipeline.cleanup (percobaan ke-3) | None
+2026-12-01T03:54:08 | Task GAGAL: weather_etl_pipeline.trigger_monitor (percobaan ke-3) | None
+2026-12-01T03:55:48 | Task GAGAL: weather_etl_pipeline.start (percobaan ke-3) | None
+2026-12-01T03:57:07 | Task GAGAL: weather_etl_pipeline.notify_failure (percobaan ke-3) | None
+2026-12-01T03:57:57 | Task GAGAL: weather_etl_pipeline.cleanup (percobaan ke-3) | None
+2026-12-01T04:01:07 | Task GAGAL: weather_etl_pipeline.validate_raw (percobaan ke-1) | Kolom wajib hilang: precipitation
+2026-12-01T04:01:08 | PIPELINE GAGAL: weather_etl_pipeline | run scheduled__2026-11-30T21:00:00+00:00 | detail di Airflow UI http://localhost:8080
+2026-12-01T04:01:51 | Task GAGAL: weather_etl_pipeline.validate_raw (percobaan ke-1) | Kolom wajib hilang: precipitation
+2026-12-01T04:01:52 | PIPELINE GAGAL: weather_etl_pipeline | run manual__2026-11-30T21:01:44.900421+00:00 | detail di Airflow UI http://localhost:8080
+2026-12-01T04:07:41 | Task GAGAL: weather_etl_pipeline.validate_raw (percobaan ke-1) | Kolom wajib hilang: precipitation
+2026-12-01T04:07:42 | PIPELINE GAGAL: weather_etl_pipeline | run manual__2026-11-30T21:07:35.241781+00:00 | detail di Airflow UI http://localhost:8080
+2026-12-01T04:18:18 | Task GAGAL: weather_etl_pipeline.quality_check (percobaan ke-1) | Quality check gagal: 168 masalah. Contoh: baris 2: suhu kosong
+2026-12-01T04:18:19 | PIPELINE GAGAL: weather_etl_pipeline | run manual__2026-11-30T21:18:11.253032+00:00 | detail di Airflow UI http://localhost:8080

@@ -1,7 +1,11 @@
 task_id,success,retry,failed,failure_rate_pct
-cleanup,4,0,0,0.0
-extract_weather,3,0,0,0.0
-notify_failure,3,0,0,0.0
-start,3,0,0,0.0
-trigger_monitor,4,0,0,0.0
-validate_raw,0,0,3,100.0
+cleanup,3,0,0,0.0
+extract_weather,2,0,0,0.0
+finish,2,0,0,0.0
+load_weather,1,0,0,0.0
+notify_failure,1,0,0,0.0
+quality_check,1,0,1,50.0
+start,2,0,0,0.0
+transform_weather,2,0,0,0.0
+trigger_monitor,3,0,0,0.0
+validate_raw,2,0,0,0.0
