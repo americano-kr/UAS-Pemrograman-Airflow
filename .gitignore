@@ -7,3 +7,12 @@ logs/
 airflow.cfg
 config/airflow.cfg
 .env
+
+# Local Airflow runtime & secrets
+.venv/
+.env
+airflow.db*
+logs/
+simple_auth_manager_passwords.json.generated
+__pycache__/
+*.pyc
