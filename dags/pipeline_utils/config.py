@@ -1,23 +1,17 @@
 from pathlib import Path
 
-# Folder di DALAM container (di-mount dari folder ./data di laptop)
-DATA_DIR = Path('/opt/airflow/data')
+BASE_DIR = Path('/mnt/d/UAS-Airflow/mandiri-airflow')
+DATA_DIR = BASE_DIR / 'data'
 RAW_DIR = DATA_DIR / 'raw'
-PROCESSED_DIR = DATA_DIR / 'processed'
 OUTPUT_DIR = DATA_DIR / 'output'
+PROCESSED_DIR = OUTPUT_DIR
 MONITORING_DIR = DATA_DIR / 'monitoring'
 
-EVENTS_FILE = MONITORING_DIR / 'task_events.csv'
 ALERT_LOG = MONITORING_DIR / 'alerts.log'
+EVENTS_FILE = MONITORING_DIR / 'task_events.csv'
 REPORT_FILE = MONITORING_DIR / 'report_latest.csv'
 
-# Prakiraan cuaca per jam untuk Surabaya (Open-Meteo, gratis tanpa API key)
-API_URL = (
-    'https://api.open-meteo.com/v1/forecast'
-    '?latitude=-7.25&longitude=112.75'
-    '&hourly=temperature_2m,relative_humidity_2m,precipitation'
-    '&timezone=Asia%2FJakarta&forecast_days=2'
-)
-
-# Skenario yang bisa dipilih saat men-trigger DAG secara manual
-SCENARIOS = ['normal', 'api_error', 'bad_data', 'slow_api', 'random_fail']
+LATITUDE = -7.25
+LONGITUDE = 112.75
+API_URL = f"https://api.open-meteo.com/v1/forecast?latitude={LATITUDE}&longitude={LONGITUDE}&hourly=temperature_2m,relative_humidity_2m,rain&timezone=Asia%2FJakarta"
+SCENARIOS = ["normal", "bad_data"]

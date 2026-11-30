@@ -5,12 +5,10 @@ import os
 import time
 import urllib.request
 from datetime import datetime
-
 from pipeline_utils.config import (ALERT_LOG, EVENTS_FILE, MONITORING_DIR,
                                    PROCESSED_DIR, RAW_DIR)
 
 log = logging.getLogger(__name__)
-
 
 def _write_event(context, state):
     ti = context['task_instance']
@@ -27,7 +25,6 @@ def _write_event(context, state):
             ti.dag_id, ti.task_id, context.get('run_id', ''), state,
             ti.try_number, str(error)[:200] if error else '',
         ])
-
 
 def write_alert(message, send_webhook=False):
     MONITORING_DIR.mkdir(parents=True, exist_ok=True)
@@ -48,14 +45,11 @@ def write_alert(message, send_webhook=False):
     except Exception as exc:
         log.error('Webhook gagal (alert tetap tercatat di file): %s', exc)
 
-
 def on_success(context):
     _write_event(context, 'success')
 
-
 def on_retry(context):
     _write_event(context, 'retry')
-
 
 def on_failure(context):
     _write_event(context, 'failed')
@@ -64,12 +58,10 @@ def on_failure(context):
                 + ' (percobaan ke-' + str(ti.try_number) + ') | '
                 + str(context.get('exception')))
 
-
 def notify_run_failed(ti, run_id, **context):
     '''Task di DAG: hanya jalan bila ada task lain yang gagal (trigger_rule one_failed).'''
     write_alert('PIPELINE GAGAL: ' + ti.dag_id + ' | run ' + run_id
                 + ' | detail di Airflow UI http://localhost:8080', send_webhook=True)
-
 
 def cleanup_old_files(max_age_days=7, **context):
     '''Task di DAG: selalu jalan (trigger_rule all_done). Hapus file lama.'''

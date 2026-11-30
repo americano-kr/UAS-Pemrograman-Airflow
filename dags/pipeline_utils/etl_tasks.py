@@ -5,23 +5,18 @@ import shutil
 import urllib.request
 from datetime import datetime
 from pathlib import Path
-
 from airflow.exceptions import AirflowFailException
-
 from pipeline_utils.config import API_URL, OUTPUT_DIR, PROCESSED_DIR, RAW_DIR
 from pipeline_utils.failure_sim import corrupt_payload, maybe_fail
 
 log = logging.getLogger(__name__)
 REQUIRED_KEYS = ['time', 'temperature_2m', 'relative_humidity_2m', 'precipitation']
 
-
 def _now():
     return datetime.now().strftime('%Y%m%d_%H%M%S')
 
-
 def _scenario(params):
     return params.get('scenario', 'normal')
-
 
 def extract_weather(params, **context):
     scenario = _scenario(params)
@@ -40,8 +35,7 @@ def extract_weather(params, **context):
     path = RAW_DIR / ('weather_raw_' + _now() + '.json')
     path.write_text(json.dumps(payload), encoding='utf-8')
     log.info('EXTRACT selesai | file=%s', path)
-    return str(path)  # otomatis disimpan sebagai XCom untuk task berikutnya
-
+    return str(path)
 
 def validate_raw(params, ti, **context):
     maybe_fail(_scenario(params), 'validate')
@@ -58,7 +52,6 @@ def validate_raw(params, ti, **context):
     log.info('VALIDATE lolos | jumlah baris=%d', len(hourly['time']))
     return path
 
-
 def categorize(temp):
     if temp is None:
         return 'unknown'
@@ -67,7 +60,6 @@ def categorize(temp):
     if temp >= 28:
         return 'hangat'
     return 'sejuk'
-
 
 def transform_weather(params, ti, **context):
     maybe_fail(_scenario(params), 'transform')
@@ -86,7 +78,6 @@ def transform_weather(params, ti, **context):
             count += 1
     log.info('TRANSFORM selesai | baris=%d | file=%s', count, out)
     return str(out)
-
 
 def quality_check(params, ti, **context):
     maybe_fail(_scenario(params), 'quality')
@@ -111,7 +102,6 @@ def quality_check(params, ti, **context):
             'Quality check gagal: ' + str(len(problems)) + ' masalah. Contoh: ' + problems[0])
     log.info('QUALITY lolos | baris=%d', len(rows))
     return path
-
 
 def load_weather(params, ti, **context):
     maybe_fail(_scenario(params), 'load')

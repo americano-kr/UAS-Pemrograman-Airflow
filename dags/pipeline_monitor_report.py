@@ -1,25 +1,22 @@
 import csv
 import logging
 from collections import Counter, defaultdict
-
 import pendulum
 from airflow.exceptions import AirflowFailException
 from airflow.providers.standard.operators.python import PythonOperator
 from airflow.sdk import DAG
-
 from pipeline_utils.config import EVENTS_FILE, MONITORING_DIR, REPORT_FILE
 
 log = logging.getLogger(__name__)
-WINDOW = 50              # hanya hitung 50 event terakhir
-MAX_FAILURE_RATE = 0.5   # ambang batas kegagalan: 50 persen
-
+WINDOW = 20
+MAX_FAILURE_RATE = 0.25
+CORE_TASKS = ['extract_weather', 'validate_raw', 'transform_weather', 'quality_check', 'load_weather']
 
 def _load_events():
     if not EVENTS_FILE.exists():
         return []
     with open(EVENTS_FILE, newline='', encoding='utf-8') as f:
         return list(csv.DictReader(f))[-WINDOW:]
-
 
 def build_report(**context):
     events = _load_events()
@@ -42,10 +39,9 @@ def build_report(**context):
     log.info('Laporan tersimpan di %s', REPORT_FILE)
     return str(REPORT_FILE)
 
-
 def health_check(**context):
     events = _load_events()
-    done = [e for e in events if e['state'] in ('success', 'failed')]
+    done = [e for e in events if e['state'] in ('success', 'failed') and e['task_id'] in CORE_TASKS]
     if not done:
         log.info('Belum ada data untuk dinilai')
         return
@@ -57,11 +53,10 @@ def health_check(**context):
             'Pipeline TIDAK SEHAT: kegagalan %.0f persen melebihi ambang %.0f persen'
             % (rate * 100, MAX_FAILURE_RATE * 100))
 
-
 with DAG(
     dag_id='pipeline_monitor_report',
     start_date=pendulum.datetime(2026, 1, 1, tz='Asia/Jakarta'),
-    schedule=None,                  # hanya jalan saat di-trigger DAG utama
+    schedule=None,
     catchup=False,
     default_args={'owner': 'kelompok-4', 'retries': 0},
     tags=['kelompok-4', 'monitoring'],

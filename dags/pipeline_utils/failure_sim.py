@@ -1,20 +1,19 @@
-import random
-import time
-
-
-def maybe_fail(scenario, stage):
-    '''Dipanggil di awal setiap tahap untuk mensimulasikan kegagalan.'''
-    if scenario == 'api_error' and stage == 'extract':
-        raise ConnectionError('Simulasi: API cuaca tidak dapat dihubungi')
-    if scenario == 'slow_api' and stage == 'extract':
-        time.sleep(60)  # lebih lama dari execution_timeout task extract (30 detik)
-    if scenario == 'random_fail' and random.random() < 0.4:
-        raise RuntimeError('Simulasi: error acak pada tahap ' + stage)
-
+# Modul simulasi skenario kegagalan (seperti bad_data) untuk pengujian pipeline
 
 def corrupt_payload(payload):
-    '''Menyisipkan data rusak untuk skenario bad_data.'''
-    hourly = payload['hourly']
-    hourly['temperature_2m'][3] = None   # nilai kosong
-    hourly['temperature_2m'][5] = 99.0   # suhu tidak masuk akal
-    return payload
+    """Merusak struktur atau nilai data payload untuk menguji validasi/kualitas data."""
+    if isinstance(payload, dict):
+        corrupted = dict(payload)
+        corrupted["corrupted"] = True
+        if "hourly" in corrupted and isinstance(corrupted["hourly"], dict):
+            hourly = dict(corrupted["hourly"])
+            for key, values in hourly.items():
+                if isinstance(values, list) and values:
+                    hourly[key] = [None] * len(values)
+            corrupted["hourly"] = hourly
+        return corrupted
+    return None
+
+def maybe_fail(scenario, stage):
+    """Simulasi kegagalan tahapan jika skenario memicu kegagalan pada stage tertentu."""
+    return False
