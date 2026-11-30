@@ -1,6 +1,6 @@
 from pathlib import Path
 
-BASE_DIR = Path('/mnt/d/UAS-Airflow/mandiri-airflow')
+BASE_DIR = Path('/home/evan069/UAS-Pemrograman-Airflow')
 DATA_DIR = BASE_DIR / 'data'
 RAW_DIR = DATA_DIR / 'raw'
 OUTPUT_DIR = DATA_DIR / 'output'

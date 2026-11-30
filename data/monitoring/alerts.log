@@ -2,17 +2,17 @@
 2026-11-23T21:17:59 | Task GAGAL: weather_etl_pipeline.notify_failure (percobaan ke-3) | None
 2026-11-23T21:18:15 | Task GAGAL: weather_etl_pipeline.cleanup (percobaan ke-3) | None
 2026-11-23T21:20:09 | Task GAGAL: weather_etl_pipeline.trigger_monitor (percobaan ke-3) | None
-2026-11-23T22:23:39 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/mnt/d/UAS-Airflow/mandiri-airflow/data/output/weather_latest.csv'
+2026-11-23T22:23:39 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/home/evan069/UAS-Pemrograman-Airflow/data/output/weather_latest.csv'
 2026-11-23T22:23:41 | PIPELINE GAGAL: weather_etl_pipeline | run scheduled__2026-11-23T15:00:00+00:00 | detail di Airflow UI http://localhost:8080
-2026-11-23T23:01:52 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/mnt/d/UAS-Airflow/mandiri-airflow/data/output/weather_latest.csv'
+2026-11-23T23:01:52 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/home/evan069/UAS-Pemrograman-Airflow/data/output/weather_latest.csv'
 2026-11-23T23:01:59 | PIPELINE GAGAL: weather_etl_pipeline | run scheduled__2026-11-23T16:00:00+00:00 | detail di Airflow UI http://localhost:8080
-2026-11-24T01:34:57 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/mnt/d/UAS-Airflow/mandiri-airflow/data/output/weather_latest.csv'
+2026-11-24T01:34:57 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/home/evan069/UAS-Pemrograman-Airflow/data/output/weather_latest.csv'
 2026-11-24T01:35:04 | PIPELINE GAGAL: weather_etl_pipeline | run scheduled__2026-11-23T17:00:00+00:00 | detail di Airflow UI http://localhost:8080
-2026-11-24T01:37:15 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/mnt/d/UAS-Airflow/mandiri-airflow/data/output/weather_latest.csv'
+2026-11-24T01:37:15 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/home/evan069/UAS-Pemrograman-Airflow/data/output/weather_latest.csv'
 2026-11-24T01:37:17 | PIPELINE GAGAL: weather_etl_pipeline | run scheduled__2026-11-23T18:00:00+00:00 | detail di Airflow UI http://localhost:8080
 2026-11-24T01:44:58 | Task GAGAL: weather_etl_pipeline.quality_check (percobaan ke-1) | Quality check gagal: 2 masalah. Contoh: baris 5: suhu kosong
 2026-11-24T01:45:00 | PIPELINE GAGAL: weather_etl_pipeline | run manual__2026-11-23T18:44:32.528001+00:00 | detail di Airflow UI http://localhost:8080
-2026-11-24T02:01:34 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/mnt/d/UAS-Airflow/mandiri-airflow/data/output/weather_latest.csv'
+2026-11-24T02:01:34 | Task GAGAL: weather_etl_pipeline.load_weather (percobaan ke-3) | [Errno 13] Permission denied: '/home/evan069/UAS-Pemrograman-Airflow/data/output/weather_latest.csv'
 2026-11-24T02:01:36 | PIPELINE GAGAL: weather_etl_pipeline | run manual__2026-11-23T18:59:41.816942+00:00 | detail di Airflow UI http://localhost:8080
 2026-11-24T08:27:27 | Task GAGAL: weather_etl_pipeline.validate_raw (percobaan ke-1) | Kolom wajib hilang: precipitation
 2026-11-24T08:27:31 | PIPELINE GAGAL: weather_etl_pipeline | run scheduled__2026-11-24T01:00:00+00:00 | detail di Airflow UI http://localhost:8080
@@ -79,3 +79,4 @@
 2026-11-30T17:09:04 | Task GAGAL: weather_etl_pipeline.cleanup (percobaan ke-3) | None
 2026-11-30T17:09:17 | Task GAGAL: weather_etl_pipeline.notify_failure (percobaan ke-3) | None
 2026-11-30T17:10:48 | Task GAGAL: weather_etl_pipeline.trigger_monitor (percobaan ke-3) | None
+2026-12-01T03:50:05 | Task GAGAL: weather_etl_pipeline.start (percobaan ke-3) | None
