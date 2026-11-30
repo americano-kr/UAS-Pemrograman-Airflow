@@ -4,4 +4,6 @@ __pycache__/
 logs/
 *.db
 *.sqlite*
+airflow.cfg
+config/airflow.cfg
 .env
